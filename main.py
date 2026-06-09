@@ -171,7 +171,7 @@ def main():
         with col2:
             st.info("💡 **Info Metode:** Sistem ini menggunakan **Fuzzy Tsukamoto** di mana setiap aturan (rule) menghasilkan output tersendiri secara monoton naik atau turun, kemudian digabungkan menggunakan teknik *Weighted Average*.")
             # Gambar visualisasi dekoratif/informasi
-            st.image("https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=800", caption="Burnout Akademik Mahasiswa")
+            st.image("img/oasis.jpeg", caption="Burnout Akademik Mahasiswa")
 
     # --- Proses Komputasi & Visualisasi Hasil ---
     else:
