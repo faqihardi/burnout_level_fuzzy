@@ -106,11 +106,16 @@ def main():
             margin-bottom: 30px;
         }
         .card {
-            background-color: #F3F4F6;
+            background-color: rgba(30, 58, 138, 0.08);
+            color: inherit;
             padding: 20px;
             border-radius: 12px;
             border-left: 6px solid #1E3A8A;
             margin-bottom: 20px;
+            border: 1px solid rgba(30, 58, 138, 0.15);
+        }
+        .card h3 {
+            color: inherit !important;
         }
         .sidebar-header {
             font-size: 20px;
@@ -130,11 +135,11 @@ def main():
         st.markdown('<div class="sidebar-header">📥 Input Variabel Mahasiswa</div>', unsafe_allow_html=True)
         st.markdown("Geser slider di bawah ini sesuai dengan kondisi mahasiswa yang ingin dievaluasi:")
         
-        ap_val = st.slider("1. Academic Pressure Score (1 - 10)", min_value=1.0, max_value=10.0, value=5.0, step=0.5)
-        ss_val = st.slider("2. Social Support Score (1 - 10)", min_value=1.0, max_value=10.0, value=5.0, step=0.5)
-        dsh_val = st.slider("3. Daily Study Hours (1 - 10 Jam)", min_value=1.0, max_value=10.0, value=4.0, step=0.5)
-        sth_val = st.slider("4. Screen Time Hours (1 - 12 Jam)", min_value=1.0, max_value=12.0, value=6.0, step=0.5)
-        dsl_val = st.slider("5. Daily Sleep Hours (1 - 9 Jam)", min_value=1.0, max_value=9.0, value=7.0, step=0.5)
+        ap_val = st.slider("1. Academic Pressure Score (1 - 10)", min_value=1.0, max_value=10.0, value=5.0, step=0.1)
+        ss_val = st.slider("2. Social Support Score (1 - 10)", min_value=1.0, max_value=10.0, value=5.0, step=0.1)
+        dsh_val = st.slider("3. Daily Study Hours (1 - 10 Jam)", min_value=1.0, max_value=10.0, value=4.0, step=0.1)
+        sth_val = st.slider("4. Screen Time Hours (1 - 12 Jam)", min_value=1.0, max_value=12.0, value=6.0, step=0.1)
+        dsl_val = st.slider("5. Daily Sleep Hours (1 - 9 Jam)", min_value=1.0, max_value=9.0, value=7.0, step=0.1)
         
         st.markdown("---")
         btn_hitung = st.button("🔮 ANALISIS TINGKAT BURNOUT", use_container_width=True)
