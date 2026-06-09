@@ -202,8 +202,9 @@ def main():
                     'borderwidth': 2,
                     'bordercolor': "gray",
                     'steps': [
-                        {'range': [0, 50], 'color': '#d4edda'}, # Rendah (Hijau)
-                        {'range': [50, 100], 'color': '#f8d7da'}  # Tinggi (Merah)
+                        {'range': [0, 30], 'color': '#d4edda'},   # Rendah (Hijau)
+                        {'range': [30, 70], 'color': '#fff3cd'},  # Sedang (Kuning)
+                        {'range': [70, 100], 'color': '#f8d7da'}  # Tinggi (Merah)
                     ]
                 }
             ))
@@ -214,18 +215,26 @@ def main():
             st.markdown("<br>", unsafe_allow_html=True)
             st.markdown(f"### Skor Akhir Burnout: **{score:.2f} / 100**")
             
-            # Klasifikasi berdasarkan nilai threshold 50
-            if score >= 50.0:
+            # Klasifikasi hasil berdasarkan 3 interval rentang skor akhir
+            if score >= 70:
                 st.error("🚨 **Kategori: TINGKAT BURNOUT TINGGI**")
                 st.markdown("""
                 **Rekomendasi Tindakan:**
-                1. **Kurangi Beban Kerja Akademik:** Coba diskusikan dengan dosen wali atau atur prioritas tugas.
+                1. **Kurangi Beban Kerja Akademik:** Segera diskusikan dengan dosen wali atau atur prioritas tugas.
                 2. **Batasi Screen Time:** Kurangi waktu bermain gadget di luar kebutuhan kuliah.
                 3. **Tingkatkan Waktu Tidur:** Targetkan tidur minimal 7-8 jam per hari secara konsisten.
-                4. **Cari Dukungan Sosial:** Berbicaralah dengan teman dekat, keluarga, atau psikolog kampus jika diperlukan.
+                4. **Cari Dukungan Profesional:** Sangat disarankan menghubungi konselor kampus atau psikolog segera.
+                """)
+            elif score >= 30:
+                st.warning("⚠️ **Kategori: TINGKAT BURNOUT SEDANG**")
+                st.markdown("""
+                **Rekomendasi Tindakan:**
+                1. **Ambil Waktu Istirahat:** Anda mulai merasakan gejala kejenuhan. Jadwalkan waktu relaksasi secara rutin.
+                2. **Perbaiki Pola Tidur:** Kurangi waktu interaksi dengan layar dan pastikan tidur 7-8 jam per hari.
+                3. **Evaluasi Gaya Hidup:** Tinjau kembali prioritas akademik dan keseimbangan kehidupan sosial Anda.
                 """)
             else:
-                st.success("✅ **Kategori: TINGKAT BURNOUT RENDAH (Wajar)**")
+                st.success("✅ **Kategori: TINGKAT BURNOUT RENDAH (Aman)**")
                 st.markdown("""
                 **Rekomendasi Tindakan:**
                 1. **Pertahankan Rutinitas:** Pola tidur, waktu belajar, dan manajemen stres Anda saat ini sudah sangat baik.
